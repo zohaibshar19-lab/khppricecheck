@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="PriceCheck helps you discover and compare local prices for products and services."
+    >
+
+    <title>PriceCheck | Local Price Comparison</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="#" class="logo" onclick="showHome()">
+            <span class="logo-icon">₨</span>
+            <span>Price<span class="logo-highlight">Check</span></span>
+        </a>
+
+        <nav class="desktop-nav">
+
+            <button
+                type="button"
+                onclick="showHome()"
+                class="nav-link active"
+            >
+                Home
+            </button>
+
+            <button
+                type="button"
+                onclick="showProducts()"
+                class="nav-link"
+            >
+                Products
+            </button>
+
+            <button
+                type="button"
+                onclick="showShops()"
+                class="nav-link"
+            >
+                Shops
+            </button>
+
+            <button
+                type="button"
+                onclick="showReportPrice()"
+                class="nav-link"
+            >
+                Report Price
+            </button>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <button
+                type="button"
+                class="btn btn-outline"
+                id="loginNavButton"
+                onclick="openLoginModal()"
+            >
+                Login
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                id="signupNavButton"
+                onclick="openSignupModal()"
+            >
+                Create Account
+            </button>
+
+            <div
+                class="user-menu hidden"
+                id="userMenu"
+            >
+                <button
+                    type="button"
+                    class="user-avatar"
+                    onclick="toggleUserMenu()"
+                    id="userAvatar"
+                >
+                    U
+                </button>
+
+                <div
+                    class="user-dropdown hidden"
+                    id="userDropdown"
+                >
+                    <div class="user-dropdown-info">
+                        <strong id="menuUserName">
+                            User
+                        </strong>
+
+                        <small id="menuUserEmail">
+                            user@email.com
+                        </small>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="showProfile()"
+                    >
+                        👤 My Profile
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="showMyReports()"
+                    >
+                        📋 My Reports
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="logoutUser()"
+                        class="logout-button"
+                    >
+                        🚪 Logout
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="mobile-menu-button"
+            onclick="toggleMobileMenu()"
+            aria-label="Open menu"
+        >
+            ☰
+        </button>
+
+    </div>
+
+    <!-- Mobile navigation -->
+
+    <div
+        class="mobile-nav hidden"
+        id="mobileNav"
+    >
+
+        <button onclick="showHome()">
+            Home
+        </button>
+
+        <button onclick="showProducts()">
+            Products
+        </button>
+
+        <button onclick="showShops()">
+            Shops
+        </button>
+
+        <button onclick="showReportPrice()">
+            Report Price
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     MAIN APP
+===================================================== -->
+
+<main id="app">
+
+    <!-- =================================================
+         HOME PAGE
+    ================================================== -->
+
+    <section
+        id="homePage"
+        class="page active-page"
+    >
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+            <div class="hero-container">
+
+                <div class="hero-content">
+
+                    <span class="hero-badge">
+                        📍 Local prices from real people
+                    </span>
+
+                    <h1>
+                        Know the
+                        <span>real price</span>
+                        before you buy.
+                    </h1>
+
+                    <p>
+                        Compare prices from shops and people
+                        around your city. Find better prices,
+                        avoid overpaying, and help others by
+                        sharing what you paid.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <button
+                            type="button"
+                            class="btn btn-primary btn-large"
+                            onclick="showProducts()"
+                        >
+                            🔎 Check Prices
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary btn-large"
+                            onclick="showReportPrice()"
+                        >
+                            + Report a Price
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-card">
+
+                    <div class="hero-card-header">
+
+                        <div>
+                            <span class="mini-label">
+                                Example
+                            </span>
+
+                            <h3>
+                                Local Price
+                            </h3>
+                        </div>
+
+                        <span class="verified-badge">
+                            ✓ Verified
+                        </span>
+
+                    </div>
+
+                    <div class="example-product">
+
+                        <div class="product-placeholder">
+                            🛒
+                        </div>
+
+                        <div>
+                            <h4>Cooking Oil</h4>
+
+                            <p>
+                                1 Liter
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="price-example">
+
+                        <span>
+                            Current price
+                        </span>
+
+                        <strong>
+                            ₨ 560
+                        </strong>
+
+                    </div>
+
+                    <div class="shop-example">
+
+                        <span>
+                            📍 Example Shop
+                        </span>
+
+                        <span>
+                            Today
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Search -->
+
+        <section class="search-section">
+
+            <div class="section-container">
+
+                <div class="section-heading centered">
+
+                    <span class="section-label">
+                        SEARCH
+                    </span>
+
+                    <h2>
+                        What are you looking for?
+                    </h2>
+
+                    <p>
+                        Search products, services, brands,
+                        electronics, groceries, clothing and more.
+                    </p>
+
+                </div>
+
+                <div class="main-search">
+
+                    <span class="search-icon">
+                        🔎
+                    </span>
+
+                    <input
+                        type="text"
+                        id="homeSearchInput"
+                        placeholder="Search anything... e.g. milk, mobile, shoes, laptop"
+                        autocomplete="off"
+                        onkeydown="handleHomeSearch(event)"
+                    >
+
+                    <button
+                        type="button"
+                        onclick="searchFromHome()"
+                    >
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Categories -->
+
+        <section class="categories-section">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">
+                            CATEGORIES
+                        </span>
+
+                        <h2>
+                            Check prices by category
+                        </h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="text-button"
+                        onclick="showProducts()"
+                    >
+                        View all →
+                    </button>
+
+                </div>
+
+                <div class="category-grid">
+
+                    <button
+                        class="category-card"
+                        onclick="searchCategory('Groceries')"
+                    >
+                        <span class="category-icon">
+                            🛒
+                        </span>
+
+                        <strong>
+                            Groceries
+                        </strong>
+
+                        <small>
+                            Food & household
+                        </small>
+                    </button>
+
+                    <button
+                        class="category-card"
+                        onclick="searchCategory('Fruits & Vegetables')"
+                    >
+                        <span class="category-icon">
+                            🥦
+                        </span>
+
+                        <strong>
+                            Fruits & Vegetables
+                        </strong>
+
+                        <small>
+                            Fresh produce
+                        </small>
+                    </button>
+
+                    <button
+                        class="category-card"
+                        onclick="searchCategory('Electronics')"
+                    >
+                        <span class="category-icon">
+                            📱
+                        </span>
+
+                        <strong>
+                            Electronics
+                        </strong>
+
+                        <small>
+                            Phones & devices
+                        </small>
+                    </button>
+
+                    <button
+                        class="category-card"
+                        onclick="searchCategory('Clothing')"
+                    >
+                        <span class="category-icon">
+                            👕
+                        </span>
+
+                        <strong>
+                            Clothing
+                        </strong>
+
+                        <small>
+                            Fashion & wear
+                        </small>
+                    </button>
+
+                    <button
+                        class="category-card"
+                        onclick="searchCategory('Home & Kitchen')"
+                    >
+                        <span class="category-icon">
+                            🏠
+                        </span>
+
+                        <strong>
+                            Home & Kitchen
+                        </strong>
+
+                        <small>
+                            Household items
+                        </small>
+                    </button>
+
+                    <button
+                        class="category-card"
+                        onclick="searchCategory('Medicine')"
+                    >
+                        <span class="category-icon">
+                            💊
+                        </span>
+
+                        <strong>
+                            Medicine
+                        </strong>
+
+                        <small>
+                            Pharmacy prices
+                        </small>
+                    </button>
+
+                    <button
+                        class="category-card"
+                        onclick="searchCategory('Automotive')"
+                    >
+                        <span class="category-icon">
+                            🚗
+                        </span>
+
+                        <strong>
+                            Automotive
+                        </strong>
+
+                        <small>
+                            Parts & services
+                        </small>
+                    </button>
+
+                    <button
+                        class="category-card"
+                        onclick="searchCategory('Other')"
+                    >
+                        <span class="category-icon">
+                            ⋯
+                        </span>
+
+                        <strong>
+                            Everything Else
+                        </strong>
+
+                        <small>
+                            Search anything
+                        </small>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- How It Works -->
+
+        <section class="how-section">
+
+            <div class="section-container">
+
+                <div class="section-heading centered">
+
+                    <span class="section-label">
+                        HOW IT WORKS
+                    </span>
+
+                    <h2>
+                        Simple. Local. Useful.
+                    </h2>
+
+                    <p>
+                        PriceCheck gets better when people
+                        share real prices from their local shops.
+                    </p>
+
+                </div>
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+
+                        <span class="step-number">
+                            01
+                        </span>
+
+                        <div class="step-icon">
+                            🔎
+                        </div>
+
+                        <h3>
+                            Search
+                        </h3>
+
+                        <p>
+                            Find the product or service you
+                            want to buy.
+                        </p>
+
+                    </div>
+
+                    <div class="step-card">
+
+                        <span class="step-number">
+                            02
+                        </span>
+
+                        <div class="step-icon">
+                            📍
+                        </div>
+
+                        <h3>
+                            Compare
+                        </h3>
+
+                        <p>
+                            See prices reported by people
+                            from local shops.
+                        </p>
+
+                    </div>
+
+                    <div class="step-card">
+
+                        <span class="step-number">
+                            03
+                        </span>
+
+                        <div class="step-icon">
+                            💰
+                        </div>
+
+                        <h3>
+                            Save
+                        </h3>
+
+                        <p>
+                            Choose a better price and avoid
+                            paying more than necessary.
+                        </p>
+
+                    </div>
+
+                    <div class="step-card">
+
+                        <span class="step-number">
+                            04
+                        </span>
+
+                        <div class="step-icon">
+                            🤝
+                        </div>
+
+                        <h3>
+                            Help Others
+                        </h3>
+
+                        <p>
+                            Report the prices you find so
+                            other people can benefit too.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- =================================================
+         PRODUCTS PAGE
+    ================================================== -->
+
+    <section
+        id="productsPage"
+        class="page"
+    >
+
+        <div class="page-container">
+
+            <div class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        PRICE SEARCH
+                    </span>
+
+                    <h1>
+                        Find a Product
+                    </h1>
+
+                    <p>
+                        Search for any product and compare
+                        local prices.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="product-search-bar">
+
+                <input
+                    type="text"
+                    id="productSearchInput"
+                    placeholder="Search anything..."
+                    onkeydown="handleProductSearch(event)"
+                >
+
+                <select id="categoryFilter">
+
+                    <option value="">
+                        All Categories
+                    </option>
+
+                    <option value="Groceries">
+                        Groceries
+                    </option>
+
+                    <option value="Fruits & Vegetables">
+                        Fruits & Vegetables
+                    </option>
+
+                    <option value="Electronics">
+                        Electronics
+                    </option>
+
+                    <option value="Clothing">
+                        Clothing
+                    </option>
+
+                    <option value="Home & Kitchen">
+                        Home & Kitchen
+                    </option>
+
+                    <option value="Medicine">
+                        Medicine
+                    </option>
+
+                    <option value="Automotive">
+                        Automotive
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="searchProducts()"
+                >
+                    Search
+                </button>
+
+            </div>
+
+
+            <div
+                id="productsResults"
+                class="products-results"
+            >
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        🔎
+                    </div>
+
+                    <h3>
+                        Search for something
+                    </h3>
+
+                    <p>
+                        Enter a product name above to see
+                        local prices.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         SHOPS PAGE
+    ================================================== -->
+
+    <section
+        id="shopsPage"
+        class="page"
+    >
+
+        <div class="page-container">
+
+            <div class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        LOCAL SHOPS
+                    </span>
+
+                    <h1>
+                        Shops Near You
+                    </h1>
+
+                    <p>
+                        Discover shops where people have
+                        reported prices.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="requestLocation()"
+                >
+                    📍 Use My Location
+                </button>
+
+            </div>
+
+            <div
+                id="shopsResults"
+                class="shops-grid"
+            >
+
+                <div class="empty-state full-width">
+
+                    <div class="empty-icon">
+                        🏪
+                    </div>
+
+                    <h3>
+                        No shops loaded yet
+                    </h3>
+
+                    <p>
+                        Shops will appear here when prices
+                        are reported by users.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         REPORT PRICE PAGE
+    ================================================== -->
+
+    <section
+        id="reportPage"
+        class="page"
+    >
+
+        <div class="page-container narrow-container">
+
+            <div class="page-header centered">
+
+                <span class="section-label">
+                    HELP YOUR COMMUNITY
+                </span>
+
+                <h1>
+                    Report a Price
+                </h1>
+
+                <p>
+                    Tell people what you actually paid.
+                    Your report helps others avoid overpaying.
+                </p>
+
+            </div>
+
+
+            <div
+                class="auth-required-message hidden"
+                id="reportLoginMessage"
+            >
+
+                <div class="empty-icon">
+                    🔐
+                </div>
+
+                <h3>
+                    Create an account first
+                </h3>
+
+                <p>
+                    You need an account to report prices.
+                </p>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="openSignupModal()"
+                >
+                    Create Free Account
+                </button>
+
+            </div>
+
+
+            <form
+                id="priceReportForm"
+                class="form-card hidden"
+            >
+
+                <div class="form-section">
+
+                    <h3>
+                        Product Information
+                    </h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="reportProductName">
+                                Product name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reportProductName"
+                                placeholder="e.g. Cooking Oil"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="reportCategory">
+                                Category *
+                            </label>
+
+                            <select
+                                id="reportCategory"
+                                required
+                            >
+
+                                <option value="">
+                                    Select category
+                                </option>
+
+                                <option value="Groceries">
+                                    Groceries
+                                </option>
+
+                                <option value="Fruits & Vegetables">
+                                    Fruits & Vegetables
+                                </option>
+
+                                <option value="Electronics">
+                                    Electronics
+                                </option>
+
+                                <option value="Clothing">
+                                    Clothing
+                                </option>
+
+                                <option value="Home & Kitchen">
+                                    Home & Kitchen
+                                </option>
+
+                                <option value="Medicine">
+                                    Medicine
+                                </option>
+
+                                <option value="Automotive">
+                                    Automotive
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="reportBrand">
+                                Brand
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reportBrand"
+                                placeholder="Optional"
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="reportQuantity">
+                                Quantity / Size
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reportQuantity"
+                                placeholder="e.g. 1 kg, 1 liter"
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="reportPrice">
+                                Price (PKR) *
+                            </label>
+
+                            <input
+                                type="number"
+                                id="reportPrice"
+                                placeholder="e.g. 560"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="reportDate">
+                                Date *
+                            </label>
+
+                            <input
+                                type="date"
+                                id="reportDate"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-section">
+
+                    <h3>
+                        Shop Information
+                    </h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="reportShopName">
+                                Shop name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reportShopName"
+                                placeholder="e.g. ABC General Store"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="reportCity">
+                                City *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reportCity"
+                                placeholder="e.g. Sukkur"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group full">
+
+                            <label for="reportAddress">
+                                Shop address / location *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reportAddress"
+                                placeholder="Enter shop address or nearby landmark"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="location-button"
+                        onclick="getReportLocation()"
+                    >
+                        📍 Use my current location
+                    </button>
+
+                    <input
+                        type="hidden"
+                        id="reportLatitude"
+                    >
+
+                    <input
+                        type="hidden"
+                        id="reportLongitude"
+                    >
+
+                </div>
+
+
+                <div class="form-section">
+
+                    <h3>
+                        Shop / Nearby Place Photo
+                    </h3>
+
+                    <p class="form-help">
+                        Add a photo of the shop or a nearby
+                        recognizable place to help people find it.
+                    </p>
+
+                    <div class="photo-upload">
+
+                        <input
+                            type="file"
+                            id="shopPhoto"
+                            accept="image/*"
+                            onchange="previewShopPhoto(event)"
+                        >
+
+                        <label for="shopPhoto">
+
+                            <span class="upload-icon">
+                                📷
+                            </span>
+
+                            <strong>
+                                Add a photo
+                            </strong>
+
+                            <small>
+                                JPG or PNG
+                            </small>
+
+                        </label>
+
+                    </div>
+
+                    <div
+                        id="shopPhotoPreview"
+                        class="photo-preview hidden"
+                    ></div>
+
+                </div>
+
+
+                <div class="form-section">
+
+                    <h3>
+                        Additional Information
+                    </h3>
+
+                    <div class="form-group">
+
+                        <label for="reportNotes">
+                            Notes
+                        </label>
+
+                        <textarea
+                            id="reportNotes"
+                            rows="4"
+                            placeholder="Anything else people should know about this price?"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-submit">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-large"
+                    >
+                        Submit Price Report
+                    </button>
+
+                    <p>
+                        Please submit prices you have personally
+                        seen or paid.
+                    </p>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         PROFILE PAGE
+    ================================================== -->
+
+    <section
+        id="profilePage"
+        class="page"
+    >
+
+        <div class="page-container narrow-container">
+
+            <div class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        ACCOUNT
+                    </span>
+
+                    <h1>
+                        My Profile
+                    </h1>
+
+                </div>
+
+            </div>
+
+            <div class="profile-card">
+
+                <div class="profile-avatar-large" id="profileAvatar">
+                    U
+                </div>
+
+                <div class="profile-details">
+
+                    <h2 id="profileName">
+                        User
+                    </h2>
+
+                    <p id="profileEmail">
+                        user@email.com
+                    </p>
+
+                    <p id="profilePhone">
+                        Phone not added
+                    </p>
+
+                    <p id="profileCity">
+                        City not added
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         MY REPORTS PAGE
+    ================================================== -->
+
+    <section
+        id="myReportsPage"
+        class="page"
+    >
+
+        <div class="page-container">
+
+            <div class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        YOUR CONTRIBUTIONS
+                    </span>
+
+                    <h1>
+                        My Reports
+                    </h1>
+
+                    <p>
+                        Prices you have submitted to PriceCheck.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div
+                id="myReportsResults"
+                class="reports-list"
+            >
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        📋
+                    </div>
+
+                    <h3>
+                        No reports yet
+                    </h3>
+
+                    <p>
+                        Your submitted prices will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     LOGIN MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay hidden"
+    id="loginModal"
+    onclick="closeModalOnOverlay(event, 'loginModal')"
+>
+
+    <div class="modal">
+
+        <button
+            type="button"
+            class="modal-close"
+            onclick="closeLoginModal()"
+        >
+            ×
+        </button>
+
+        <div class="modal-header">
+
+            <div class="modal-icon">
+                🔐
+            </div>
+
+            <h2>
+                Welcome back
+            </h2>
+
+            <p>
+                Login to your PriceCheck account.
+            </p>
+
+        </div>
+
+
+        <form
+            id="loginForm"
+            class="auth-form"
+        >
+
+            <div class="form-group">
+
+                <label for="loginEmail">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="you@example.com"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="loginPassword">
+                    Password
+                </label>
+
+                <div class="password-input">
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        onclick="togglePassword('loginPassword', this)"
+                    >
+                        👁
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="forgot-row">
+
+                <button
+                    type="button"
+                    class="forgot-button"
+                    onclick="openForgotPasswordModal()"
+                >
+                    Forgot password?
+                </button>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary btn-full"
+            >
+                Login
+            </button>
+
+        </form>
+
+
+        <div class="auth-switch">
+
+            <span>
+                Don't have an account?
+            </span>
+
+            <button
+                type="button"
+                onclick="switchToSignup()"
+            >
+                Create account
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SIGNUP MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay hidden"
+    id="signupModal"
+    onclick="closeModalOnOverlay(event, 'signupModal')"
+>
+
+    <div class="modal">
+
+        <button
+            type="button"
+            class="modal-close"
+            onclick="closeSignupModal()"
+        >
+            ×
+        </button>
+
+        <div class="modal-header">
+
+            <div class="modal-icon">
+                👤
+            </div>
+
+            <h2>
+                Create your account
+            </h2>
+
+            <p>
+                Join PriceCheck for free.
+            </p>
+
+        </div>
+
+
+        <form
+            id="signupForm"
+            class="auth-form"
+        >
+
+            <div class="form-group">
+
+                <label for="signupName">
+                    Full name
+                </label>
+
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Your name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="signupEmail">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="you@example.com"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="signupPhone">
+                    Phone number
+                </label>
+
+                <input
+                    type="tel"
+                    id="signupPhone"
+                    placeholder="+92 300 1234567"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="signupCity">
+                    City
+                </label>
+
+                <input
+                    type="text"
+                    id="signupCity"
+                    placeholder="e.g. Sukkur"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="signupPassword">
+                    Password
+                </label>
+
+                <div class="password-input">
+
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="At least 6 characters"
+                        minlength="6"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        onclick="togglePassword('signupPassword', this)"
+                    >
+                        👁
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="signupConfirmPassword">
+                    Confirm password
+                </label>
+
+                <div class="password-input">
+
+                    <input
+                        type="password"
+                        id="signupConfirmPassword"
+                        placeholder="Repeat your password"
+                        minlength="6"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        onclick="togglePassword('signupConfirmPassword', this)"
+                    >
+                        👁
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary btn-full"
+            >
+                Create Account
+            </button>
+
+            <p class="terms-text">
+                By creating an account, you agree to use
+                PriceCheck responsibly and submit accurate information.
+            </p>
+
+        </form>
+
+
+        <div class="auth-switch">
+
+            <span>
+                Already have an account?
+            </span>
+
+            <button
+                type="button"
+                onclick="switchToLogin()"
+            >
+                Login
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FORGOT PASSWORD MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay hidden"
+    id="forgotPasswordModal"
+    onclick="closeModalOnOverlay(event, 'forgotPasswordModal')"
+>
+
+    <div class="modal">
+
+        <button
+            type="button"
+            class="modal-close"
+            onclick="closeForgotPasswordModal()"
+        >
+            ×
+        </button>
+
+        <div class="modal-header">
+
+            <div class="modal-icon">
+                🔑
+            </div>
+
+            <h2>
+                Reset your password
+            </h2>
+
+            <p>
+                Enter your email and we'll send you a
+                password reset link.
+            </p>
+
+        </div>
+
+
+        <form
+            id="forgotPasswordForm"
+            class="auth-form"
+        >
+
+            <div class="form-group">
+
+                <label for="forgotEmail">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="forgotEmail"
+                    placeholder="you@example.com"
+                    required
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary btn-full"
+            >
+                Send Reset Link
+            </button>
+
+        </form>
+
+
+        <div class="auth-switch">
+
+            <button
+                type="button"
+                onclick="switchToLogin()"
+            >
+                ← Back to Login
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PRICE DETAILS MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay hidden"
+    id="priceDetailsModal"
+    onclick="closeModalOnOverlay(event, 'priceDetailsModal')"
+>
+
+    <div class="modal modal-large">
+
+        <button
+            type="button"
+            class="modal-close"
+            onclick="closePriceDetailsModal()"
+        >
+            ×
+        </button>
+
+        <div
+            id="priceDetailsContent"
+            class="price-details-content"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     REPORT INCORRECT PRICE MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay hidden"
+    id="reportIncorrectModal"
+    onclick="closeModalOnOverlay(event, 'reportIncorrectModal')"
+>
+
+    <div class="modal">
+
+        <button
+            type="button"
+            class="modal-close"
+            onclick="closeIncorrectReportModal()"
+        >
+            ×
+        </button>
+
+        <div class="modal-header">
+
+            <div class="modal-icon warning">
+                ⚠️
+            </div>
+
+            <h2>
+                Report incorrect information
+            </h2>
+
+            <p>
+                Tell us why you think this price or shop
+                information is incorrect.
+            </p>
+
+        </div>
+
+
+        <form
+            id="incorrectReportForm"
+            class="auth-form"
+        >
+
+            <input
+                type="hidden"
+                id="incorrectPriceId"
+            >
+
+            <div class="form-group">
+
+                <label for="incorrectReason">
+                    Reason
+                </label>
+
+                <select
+                    id="incorrectReason"
+                    required
+                >
+
+                    <option value="">
+                        Select a reason
+                    </option>
+
+                    <option value="Wrong price">
+                        Wrong price
+                    </option>
+
+                    <option value="Wrong shop">
+                        Wrong shop information
+                    </option>
+
+                    <option value="Old price">
+                        Price is outdated
+                    </option>
+
+                    <option value="Fake information">
+                        Fake or misleading information
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="incorrectDetails">
+                    Details
+                </label>
+
+                <textarea
+                    id="incorrectDetails"
+                    rows="4"
+                    placeholder="Explain what is incorrect..."
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary btn-full"
+            >
+                Submit Report
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     TOAST NOTIFICATIONS
+===================================================== -->
+
+<div
+    id="toastContainer"
+    class="toast-container"
+></div>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <a href="#" class="logo">
+
+                <span class="logo-icon">
+                    ₨
+                </span>
+
+                <span>
+                    Price<span class="logo-highlight">
+                        Check
+                    </span>
+                </span>
+
+            </a>
+
+            <p>
+                Helping people discover real local prices
+                and make smarter buying decisions.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <div>
+
+                <h4>
+                    Explore
+                </h4>
+
+                <button onclick="showHome()">
+                    Home
+                </button>
+
+                <button onclick="showProducts()">
+                    Products
+                </button>
+
+                <button onclick="showShops()">
+                    Shops
+                </button>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Community
+                </h4>
+
+                <button onclick="showReportPrice()">
+                    Report a Price
+                </button>
+
+                <button onclick="showMyReports()">
+                    My Reports
+                </button>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Account
+                </h4>
+
+                <button onclick="openLoginModal()">
+                    Login
+                </button>
+
+                <button onclick="openSignupModal()">
+                    Create Account
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="currentYear"></span>
+            PriceCheck. All rights reserved.
+        </p>
+
+        <p>
+            Built to help local communities.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
